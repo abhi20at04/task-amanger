@@ -1,3 +1,4 @@
+import { withMemoryFallback } from "./memoryModel.js";
 import mongoose from 'mongoose';
 import bcrypt from 'bcrypt';
 
@@ -16,6 +17,6 @@ userSchema.methods.comparePassword = function (plainPassword) {
   return bcrypt.compare(plainPassword, this.password);
 };
 
-const User = mongoose.model('User', userSchema);
-export default User;
+const MongooseUser = mongoose.model('User', userSchema);
+const { Model: User, MemoryDoc } = withMemoryFallback(MongooseUser); MemoryDoc.prototype.comparePassword = function (plain) { return bcrypt.compare(plain, this.password); }; MemoryDoc.prototype.beforeSave = async function () { if (!this.password.startsWith("$2")) this.password = await bcrypt.hash(this.password, 10); }; export default User;
 

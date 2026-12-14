@@ -26,16 +26,11 @@ const corsOptions = {
 
 app.use(cors(corsOptions));
 
-// Connect DB
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb+srv://abhishekraghav2004_db_user:0wfRz7ZZtX7DdMbm@cluster0.tg8wiag.mongodb.net/tododb?retryWrites=true&w=majority';
-mongoose.connect(MONGODB_URI)
-.then(() => {
-  console.log('MongoDB connected');
-  // Routes
-  app.use('/api/auth', authRoutes);
-  app.use('/api/todos', todoRoutes);
-
-  const PORT = process.env.PORT || 5000;
-  app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`));
-})
-.catch(err => console.error('MongoDB connection error:', err));
+const MONGODB_URI = process.env.MONGODB_URI;
+// Listen immediately; models fall back to in-memory if MongoDB is unavailable.
+app.get("/", (req, res) => res.json({ status: "ok", service: "task-manager-backend", database: mongoose.connection.readyState === 1 ? "mongodb" : "in-memory-fallback" }));
+app.use("/api/auth", authRoutes);
+app.use("/api/todos", todoRoutes);
+const PORT = process.env.PORT || 5000;
+app.listen(PORT, () => console.log("Server running on port " + PORT));
+if (MONGODB_URI) { mongoose.connect(MONGODB_URI, { serverSelectionTimeoutMS: 5000 }).then(() => console.log("MongoDB connected")).catch((err) => console.error("MongoDB failed, in-memory fallback:", err.message)); } else { console.warn("MONGODB_URI not set, in-memory fallback"); }

@@ -1,3 +1,4 @@
+import { withMemoryFallback } from "./memoryModel.js";
 import mongoose from 'mongoose';
 
 const todoSchema = new mongoose.Schema({
@@ -6,5 +7,5 @@ const todoSchema = new mongoose.Schema({
   userId: { type: mongoose.Schema.Types.ObjectId, required: true, ref: 'User' },
 });
 
-const Todo = mongoose.model('Todo', todoSchema);
-export default Todo;
+const MongooseTodo = mongoose.model('Todo', todoSchema);
+const { Model: Todo } = withMemoryFallback(MongooseTodo); export default Todo;
