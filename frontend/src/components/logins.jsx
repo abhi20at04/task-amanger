@@ -13,7 +13,7 @@ const Login = ({ setShowSignup }) => {
     e.preventDefault();
     setError('');
     try {
-      const res = await axios.post('https://taskmanager-backend-dlz9.onrender.com/api/auth/login', { email, password });
+      const res = await axios.post('https://taskmanager-backend-fdd1.onrender.com/api/auth/login', { email, password });
       saveToken(res.data.token);
       alert('Login successful!');
       // Optionally redirect or update UI here

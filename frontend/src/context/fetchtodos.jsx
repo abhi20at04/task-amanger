@@ -9,7 +9,7 @@ const TodoList = () => {
   useEffect(() => {
     if (!token) return;
 
-    axios.get('https://taskmanager-backend-dlz9.onrender.com/api/todos', {
+    axios.get('https://taskmanager-backend-fdd1.onrender.com/api/todos', {
       headers: { Authorization: `Bearer ${token}` },
     })
     .then(res => setTodos(res.data))
